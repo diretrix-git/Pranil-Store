@@ -117,6 +117,15 @@ All application API routes are prefixed by `/api/v1`.
 | Contact | `/contact` | Submit and administer contact messages |
 | Admin | `/admin` | Buyer management and dashboard statistics |
 
+## Delivery and Documentation Notes
+
+- **Email delivery**: Order and status emails invoke asynchronous Gmail SMTP sending and log failures; no BullMQ durable queue, persisted job, retry policy, or delivery guarantee is implemented (the worker starter is a no-op).
+- **Pre-Phase-3 baseline**: The earlier static audit of pre-Phase-3 behavior and pinned source references is preserved in [source-backed claims](docs/source-backed-claims.md). For current transactional checkout, guarded inventory, and terminal cancellation behavior, see [order integrity and rollout notes](docs/phase3-checkout.md).
+
+## Project Context and Disclosure
+
+Owner-supplied project context describes Pranil Store as individual client/freelance work. Source inspection does not independently verify authorship, client acceptance, commercial deployment, traffic or business outcomes. Use synthetic buyers and orders in demonstrations. Do not publish customer names, contact details, addresses, invoices, credentials or client-owned assets without authorization.
+
 ## Validation
 
 Run `cd server && npm ci --ignore-scripts && npm test` for the order integration and client checkout-helper regression suite. The harness creates and removes its own loopback-only MongoDB 7.0.24 replica set with synthetic data; first use downloads a MongoDB binary. It does not read application environment files or accept a database URI. No Clerk, SMTP or Redis credentials are needed. Node.js 20+ and a supported MongoDB binary platform are required.
